@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест: Асинхронний JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Асинхронний JavaScript: callbacks, promises</h1>
+        <p>Група ІО-11 | Студент: [Ваше ПІБ]</p>
+    </header>
+
+    <div class="container">
+        <div id="welcomeForm">
+            <h2>Ласкаво просимо до тесту!</h2>
+            <br>
+            
+            <div class="form-group">
+                <label>Ваше ім'я:</label>
+                <input type="text" id="userName">
+                <div class="error-message" id="nameError">Ім'я повинно містити мінімум 2 символи</div>
+            </div>
+
+            <div class="form-group">
+                <label>Група:</label>
+                <input type="text" id="userGroup">
+                <div class="error-message" id="groupError">Введіть групу у форматі ІО-01</div>
+            </div>
+
+            <div class="form-group">
+                <label>Рівень складності:</label>
+                <select id="difficulty">
+                    <option value="">Оберіть рівень</option>
+                    <option value="easy">Початковий</option>
+                    <option value="medium">Середній</option>
+                    <option value="hard">Складний</option>
+                </select>
+            </div>
+
+            <button onclick="startQuiz()">Почати тест</button>
+        </div>
+
+        <div id="quizSection" class="hidden">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div id="questionContainer"></div>
+            <button id="prevBtn" onclick="prevQuestion()" class="hidden">Назад</button>
+            <button id="nextBtn" onclick="nextQuestion()">Далі</button>
+            <button id="submitBtn" onclick="finishQuiz()" class="hidden">Завершити</button>
+        </div>
+
+        <div id="resultsSection" class="hidden">
+            <h2>Тест завершено!</h2>
+            <div class="score-display" id="scoreDisplay"></div>
+            <div id="resultMessage"></div>
+            <button onclick="location.reload()">Пройти ще раз</button>
+            <div id="answersReview"></div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
